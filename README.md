@@ -22,16 +22,6 @@ Fonte queimada, memória mal encaixada, superaquecimento (poeira e pasta resseca
 
 No final sai um **relatório** com pontuação, tempo, checklist, erros cometidos e peças descartadas, que pode ser impresso ou salvo em PDF para entregar ao professor.
 
-## Publicar no GitHub Pages
-
-1. Crie um repositório no GitHub, por exemplo `montapc-lab`.
-2. Envie **todo o conteúdo desta pasta** para a raiz do repositório (`index.html`, `css/`, `js/` e este README). Pelo site, use *Add file → Upload files* e arraste os arquivos e as pastas.
-3. No repositório, abra **Settings → Pages**.
-4. Em *Build and deployment*, escolha **Deploy from a branch**, branch `main` e pasta `/ (root)`. Clique em **Save**.
-5. Depois de 1 ou 2 minutos, o jogo fica disponível em `https://SEU-USUARIO.github.io/montapc-lab/`.
-
-Para testar sem internet, basta abrir o `index.html` com dois cliques.
-
 ## Estrutura
 
 ```
