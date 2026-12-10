@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MontaPC 3D – Laboratório de hardware para as aulas de INF3</title>
+  <meta name="description" content="Computador em 3D para explorar, montar, diagnosticar e desmontar, com uma missão para cada aula de Informática 3.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%8A%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/lab3d.css">
+</head>
+<body>
+  <header id="top">
+    <div class="brand">🧊 MontaPC <b>3D</b></div>
+    <nav id="tabs">
+      <button data-mode="explorar">🔍 Explorar</button>
+      <button data-mode="aulas">📚 Aulas</button>
+      <button data-mode="montar">🛠️ Montar 3D</button>
+    </nav>
+    <div class="links">
+      <a href="../index.html" title="Versão 2D, mais leve">🖥️ MontaPC 2D</a>
+      <a href="../arena/index.html" title="Minijogos por aula">🎮 Arena</a>
+      <button id="btnHelp" title="Ajuda">❔</button>
+    </div>
+  </header>
+  <main id="wrap">
+    <aside id="panel"></aside>
+    <section id="stage">
+      <div id="info" class="card" hidden></div>
+      <div id="tip" hidden></div>
+    </section>
+  </main>
+  <footer id="bar"></footer>
+  <div id="toasts"></div>
+  <div id="modal" hidden></div>
+  <div id="loading"><div class="box"><div class="spin"></div>Carregando o laboratório 3D…</div></div>
+  <noscript>O MontaPC 3D precisa de JavaScript ativado.</noscript>
+  <script src="dados3d.js"></script>
+  <script src="js/lab3d.min.js"></script>
+</body>
+</html>

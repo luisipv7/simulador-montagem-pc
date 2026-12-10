@@ -18,6 +18,8 @@ const App = {
       '<div class="menu"><header><div class="logo">🖥️🔧</div><h1>MontaPC Lab</h1><p>Simulador de montagem e manutenção de computadores • Informática 3</p></header>' +
       '<section class="who"><label>Nome do(a) aluno(a) <input id="nome" value="' + esc(st.nome || '') + '" placeholder="Seu nome"></label>' +
       '<label>Turma <input id="turma" value="' + esc(st.turma || '') + '" placeholder="ex.: INF3-A"></label><button id="howto" class="ghost">❓ Como jogar</button></section>' +
+      '<a class="arena-link lab3d-link" href="lab3d/index.html">🧊 <b>MontaPC 3D</b> – computador em 3D com uma missão para cada aula (boot, CPU por dentro, câmera térmica, montagem e descarte) →</a>' +
+      '<a class="arena-link" href="arena/index.html">🎮 <b>Arena INF3</b> – minijogos para todas as aulas (linha do tempo, golpe ou seguro, cartões binários, quiz em equipes…) →</a>' +
       '<h2>🛠️ Missões de montagem</h2><div class="grid">' + MISSIONS.map(m => card(m.id, m.title, m.level + ' • ' + m.brief.slice(0, 110) + '…')).join('') + '</div>' +
       '<h2>🩺 Assistência técnica – ordens de serviço</h2><p class="muted">Cada ordem de serviço traz um computador com defeito. Observe os sintomas, investigue, corrija e emita o laudo.</p>' +
       '<div class="grid">' + CASES.map(c => card(c.id, c.title, 'Cliente: ' + c.client)).join('') + card('random', '🎲 Ordem de serviço aleatória', 'Um defeito sorteado – sem saber qual é!') + '</div>' +

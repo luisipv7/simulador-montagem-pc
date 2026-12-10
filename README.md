@@ -22,6 +22,41 @@ Fonte queimada, memória mal encaixada, superaquecimento (poeira e pasta resseca
 
 No final sai um **relatório** com pontuação, tempo, checklist, erros cometidos e peças descartadas, que pode ser impresso ou salvo em PDF para entregar ao professor.
 
+## Arena INF3 (pasta `arena/`)
+
+Minijogos para **todas as aulas** de Informática 3, abertos pelo botão “Arena INF3” no menu do MontaPC Lab: classificar (ex.: golpe ou seguro?, entrada ou saída?), colocar em ordem (linha do tempo, hierarquia de memória, ciclo da CPU), jogo da memória, quiz com tempo e cartões binários. Há um **modo turma** (equipes Azul × Laranja) para jogar no projetor.
+
+Cada jogo tem um link direto, útil nos slides: `arena/index.html?jogo=golpe`, `?jogo=bin`, `?jogo=hierarquia` etc. (os nomes estão em `arena/jogos.js`, onde também é possível editar ou criar perguntas).
+
+## MontaPC 3D (pasta `lab3d/`)
+
+Um computador completo em **3D** (gabinete com tampa de vidro, placa-mãe, processador, cooler, memórias, SSD, placa de vídeo, fonte, discos, cabos, monitor, teclado e mouse) para usar em **todas as aulas**. Feito com a biblioteca [three.js](https://threejs.org/) (licença MIT), com todo o modelo gerado pelo próprio código, sem arquivos 3D externos.
+
+- **Explorar:** girar, aproximar, “explodir” as peças, tirar a tampa, ver a traseira e clicar em qualquer peça para ver nome, função e curiosidades.
+- **Aulas:** uma missão 3D para cada aula, com tour guiado e desafio “clique na peça certa”:
+  01 onde os bits moram • 02-03 museu dentro do PC • 04 os mesmos blocos em todo computador • 05 sequência de boot animada • 06 pontos de ataque e de proteção • 07 componentes • 08 von Neumann em camadas coloridas, com os dados circulando • 09 a CPU por dentro (núcleos, cache, controlador de memória) • 10 corrida da hierarquia de memória • 11 portas traseiras e E/S • 12 mapa da placa-mãe sem peças • 13 laboratório térmico com 3 ordens de serviço (poeira, pasta seca, ventoinha solta) • 14 montagem 3D • 15 desmontagem e descarte correto • 16 desafio relâmpago com perguntas sorteadas.
+- **Montar 3D:** montagem passo a passo, da bancada ao POST: pulseira antiestática, processador, pasta térmica, cooler, memórias (dual channel), SSD M.2, fonte, placa-mãe no gabinete, placa de vídeo, HD, **parafusos** (clique para apertar), cabos e tampa. Se faltar algo, o PC não liga e mostra o sintoma e o diagnóstico. No fim sai um relatório para imprimir ou salvar em PDF.
+
+**Links diretos** (bons para os slides e para a Arena):
+`lab3d/index.html?aula=05` (abre a aula), `lab3d/index.html?aula=09&m=0` (abre a primeira missão), `lab3d/index.html?modo=montar`.
+A Arena INF3 já mostra um botão “MontaPC 3D – missão da Aula NN” em cada aula.
+
+**Editar textos e missões:** tudo está em `lab3d/dados3d.js` (texto das peças em `PECAS3D` e missões em `AULAS3D`). Não precisa recompilar nada.
+
+**Requisitos:** navegador atual com WebGL (Chrome, Edge ou Firefox). Funciona offline abrindo `lab3d/index.html` com dois cliques. Em computadores muito fracos, use o MontaPC Lab 2D.
+
+**Código-fonte:** fica em `lab3d/codigo-fonte/`. O site usa o arquivo compilado `lab3d/js/lab3d.min.js`. Para recompilar depois de mudar o código: `cd lab3d/codigo-fonte && npm install && npm run build`.
+
+## Publicar no GitHub Pages
+
+1. Crie um repositório no GitHub, por exemplo `montapc-lab`.
+2. Envie **todo o conteúdo desta pasta** para a raiz do repositório (`index.html`, `css/`, `js/`, `arena/`, `lab3d/` e este README). Pelo site, use *Add file → Upload files* e arraste os arquivos e as pastas.
+3. No repositório, abra **Settings → Pages**.
+4. Em *Build and deployment*, escolha **Deploy from a branch**, branch `main` e pasta `/ (root)`. Clique em **Save**.
+5. Depois de 1 ou 2 minutos, o jogo fica disponível em `https://SEU-USUARIO.github.io/montapc-lab/`.
+
+Para testar sem internet, basta abrir o `index.html` com dois cliques.
+
 ## Estrutura
 
 ```
@@ -32,6 +67,8 @@ js/engine.js      estado do jogo e regras da montagem
 js/monitor.js     POST, UEFI, instalação do sistema e área de trabalho
 js/view.js        bancada (SVG), arrastar e soltar, janelas e dicas
 js/app.js         menu, laudo e relatório
+arena/            Arena INF3 (index.html, arena.js = motor dos jogos, jogos.js = conteúdo)
+lab3d/            MontaPC 3D (index.html, dados3d.js = textos e missões, js/lab3d.min.js = programa compilado, codigo-fonte/)
 ```
 
 ### Criar uma nova ordem de serviço
